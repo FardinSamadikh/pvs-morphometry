@@ -4,7 +4,13 @@ Given an existing perivascular space (PVS) segmentation, this Python module meas
 
 In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
 
-## Follow one mask through the measurements
+## PVS measurements on an acquired T2-weighted brain scan
+
+[![An acquired T2-weighted MRI shown beside the published PVS annotations, the estimated white-matter boundary and the PVS components retained by volume.](walkthrough/acquired/01-acquired-mask.png)](walkthrough/acquired/README.md)
+
+On the first scan in the public HCP-Aging PVS release, **36 of 343** eligible components met the bilateral 90th-percentile volume cutoff of **14.85 mm³**. Their mean maximum diameter was **1.71 mm**. Mean skeleton-based diameter was **1.61 mm** across the 35 retained components with a nonempty skeleton. The guide shows the manually refined PVS labels on the acquired 0.8 mm T2, how left and right white matter were defined, and how each width was calculated. [Acquired MRI, component measurements and QC](walkthrough/acquired/README.md) · [Source data](https://doi.org/10.18112/openneuro.ds005595.v1.0.0)
+
+## Follow one synthetic mask through the measurements
 
 A synthetic rod crosses a regional boundary. Follow its voxels through 3-D labeling, volume P90 selection, diameter estimation and the final regional fractions. [Open the five-stage illustrated walkthrough](walkthrough/README.md)
 

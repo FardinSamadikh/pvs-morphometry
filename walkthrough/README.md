@@ -4,6 +4,8 @@ How can a perivascular space (PVS) extend beyond a region of interest and still 
 
 All five figures come from the same programmatic phantom. Its voxel spacings along x, y and z are **0.50 × 0.75 × 1.00 mm**, so each voxel occupies **0.375 mm³**. The rods illustrate measurement conventions. They supply no participant data or anatomical estimates.
 
+The acquired-data walkthrough applies these same measurements to a public T2-weighted MRI with manually refined PVS annotations. [View the MRI, masks and quantitative results](acquired/README.md)
+
 ## 1. Intersect the masks and define the region
 
 To see a segmented perivascular space on MRI, select a component in the interactive viewer on my portfolio. The viewer places that component on matched T1 and heavily T2-weighted images. The phantom below makes its own component boundaries and distances explicit. [Open the PVS study viewer](https://fardinsamadikh.github.io/#pvs-study)

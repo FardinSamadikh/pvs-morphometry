@@ -1,0 +1,53 @@
+{
+  "dataset": "10.18112/openneuro.ds005595.v1.0.0",
+  "scan": "sub-001",
+  "t2_sha256": "65695d607b32cd1b37e692428fe1dcda58fe8321e360b22cec2d1eb33e0c806c",
+  "annotation_sha256": "92916143451c22b2eed55f92e3b0adf6fc266274970f7ac5b890b2620f8c049d",
+  "wm_hemispheres_sha256": "948c70d0e6995255716054f35869ed88a01f2b45583f6669f11cce7bf9e300ec",
+  "shape": [
+    208,
+    300,
+    320
+  ],
+  "spacing_mm": [
+    0.7999984246123496,
+    0.8000000351901505,
+    0.7999999606066597
+  ],
+  "native_affine_ras_mm": [
+    [
+      0.7995530962944031,
+      0.0034498178865760565,
+      0.026465589180588722,
+      -83.1454086303711
+    ],
+    [
+      0.0026230618823319674,
+      0.7792911529541016,
+      -0.18082718551158905,
+      -80.93384552001953
+    ],
+    [
+      -0.026560217142105103,
+      0.18081331253051758,
+      0.7788459658622742,
+      -126.21563720703125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "annotated_voxels": 4705,
+  "annotated_inside_wm": 4571,
+  "annotated_outside_wm": 134,
+  "components_before_wm": 421,
+  "components_after_wm": 425,
+  "singleton_components": 82,
+  "bilateral_retained": 36,
+  "eligible_components_touching_both_hemispheres": 0,
+  "axial_display_k": 187,
+  "illustrated_component": 11
+}
