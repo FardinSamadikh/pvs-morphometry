@@ -1,2 +1,43 @@
-# pvs-morphometry
-Brain glymphatic system imaging: select perivascular spaces by regional component volume and measure their diameters on MRI.
+# Perivascular space diameter and regional volume P90
+
+Given an existing perivascular space (PVS) segmentation, this Python module measures the largest segmented components within one scan and measurement region. It selects components by their **volume** and calculates their **diameter** in millimeters. The demo creates a synthetic mask in memory.
+
+In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
+
+## Run the example
+
+From this directory, create a Python environment and run:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python pvs_morphometry.py --demo
+python -m unittest -v
+```
+
+The example has ten separate digital rods with volumes of 2 through 11 mm³. The linearly interpolated 90th percentile (P90) is 10.1 mm³, so the 11 mm³ rod contributes to the reported diameter. On the 1 mm isotropic grid its center-to-background-voxel-center diameter is 2 mm. This illustrates how a long, thin structure can pass a volume threshold.
+
+## Measure your masks
+
+```sh
+python pvs_morphometry.py --pvs pvs_mask.nii.gz --wm white_matter.nii.gz
+python pvs_morphometry.py --pvs pvs_mask.nii.gz --wm white_matter.nii.gz --region roi.nii.gz > measurements.json
+```
+
+Supply binary 3-D NIfTI masks containing 0 and 1. All images must share shape and affine, use millimeters, and have orthogonal voxel axes. Rotation, reflection and anisotropic voxel spacing are supported. Prepare segmentation and registration upstream. Run the command separately for each participant, visit, contrast and region to obtain that scan's own regional volume cutoff.
+
+## Definitions
+
+1. Intersect the PVS mask with white matter. Label 26-connected components, including corner contacts. With an optional binary region of interest (ROI), assign a component to that region only when **more than half** its white-matter voxels fall inside. Measure the entire assigned component, preserving the width of structures crossing a regional boundary.
+2. Use components with at least two voxels by default. The `--include-singletons` option reproduces the alternative eligibility convention. A region needs at least ten eligible components for the percentile and post-selection measures. An empty or sparse region returns an explicit status and JSON `null` for those measures. Raw regional PVS fraction remains available whenever the region contains white matter.
+3. Compute the linearly interpolated P90 of eligible component volumes. Because voxel volume is constant within a scan, the code first calculates the percentile of voxel counts, retains counts at or above that threshold, and multiplies by voxel volume to report mm³. All ties are retained. The number selected can exceed 10% of components.
+4. For each retained component, calculate the spacing-aware Euclidean distance from each foreground voxel center to the nearest background voxel center. The cropped component has one layer of background padding. **Maximum diameter** is twice the largest distance anywhere in the component. **Mean diameter** is twice the distance averaged along the component's 3-D Lee skeleton. These are digital-mask width estimates that depend on voxel size and segmentation.
+5. Report the arithmetic average of component maxima as `mean_maximum_diameter_mm`. Report the arithmetic average of component mean diameters as `mean_diameter_mm`. Each component contributes equally. If thinning yields an empty skeleton, its maximum diameter and volume still contribute. Its mean diameter is undefined and omitted from the average, and the report counts these cases.
+6. `retained_fraction_percent` is the volume of retained, region-assigned PVS voxels **inside the ROI**, divided by the ROI's white-matter volume, multiplied by 100. `all_pvs_fraction_percent` uses all segmented PVS voxels inside the same ROI before component selection.
+
+## Scope and verification
+
+This standalone adaptation combines the regional volume-selection rules and component diameter calculations from a research workflow. It covers whole white matter and a supplied binary ROI. The full cohort workflow also supported atlas-specific ownership across multiple labels, bilateral parcel grouping, participant/visit matching, quality review and statistical models. A binary ROI uses the strict-majority rule for a composite region. Results can differ from assigning a component to the largest of several competing atlas labels. Vesselness detection thresholds belong to upstream segmentation.
+
+The included tests exercise anisotropic spacing, volume-percentile ties, 26-connectivity, cross-boundary components, sparse regions, empty skeletons, component weighting, and synthetic NIfTI input from the command line. Verified with Python 3.12, NumPy 1.26.4, SciPy 1.13.0, scikit-image 0.22.0 and NiBabel 5.2.1.
