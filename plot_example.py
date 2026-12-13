@@ -40,6 +40,7 @@ def evaluate():
     mask, names, anchors = make_phantom()
     report = measure(mask, np.ones_like(mask), SPACING)
     labels, _ = ndimage.label(mask, structure=np.ones((3, 3, 3), dtype=bool))
+    boxes = ndimage.find_objects(labels)
     components = {r["component"]: r for r in report["retained_components"]}
     records = []
     projections = {}
@@ -57,7 +58,7 @@ def evaluate():
             "maximum_diameter_mm": measured["maximum_diameter_mm"] if measured else None,
         })
         if measured:
-            projections[name] = np.max(component[ndimage.find_objects(component)[0]], axis=2)
+            projections[name] = component[boxes[label - 1]].any(axis=2)
     return report, records, projections
 
 
