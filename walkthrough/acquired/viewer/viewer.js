@@ -53,7 +53,7 @@ function select(id, historyMode = "push") {
     c.meanWidthMm == null ? "<small>No skeleton</small>" : unit(c.meanWidthMm, "mm");
   element("skeleton").disabled = !c.skeletonCount;
   if (state.mode === "object") resetCamera();
-  if (historyMode) {
+  if (historyMode && location.protocol !== "file:") {
     const url = new URL(location.href);
     if (Number(url.searchParams.get("component")) !== c.id) {
       url.searchParams.set("component", c.id);
@@ -113,7 +113,7 @@ function setMode(mode) {
   const url = new URL(location.href);
   if (mode === "brain") url.searchParams.set("view", "brain");
   else url.searchParams.delete("view");
-  history.replaceState(null, "", url);
+  if (location.protocol !== "file:") history.replaceState(null, "", url);
   resetCamera();
   updateLabels();
   schedule();
@@ -573,13 +573,20 @@ window.addEventListener("resize", schedule);
 
 async function loadViewer() {
   try {
-    const response = await fetch("data/components.json");
-    if (!response.ok) throw new Error("Component data unavailable");
-    const data = await response.json();
+    const embedded = document.getElementById("embedded-scan");
+    const bundle = embedded ? JSON.parse(embedded.textContent) : null;
+    let data;
+    if (bundle) {
+      data = bundle.components;
+    } else {
+      const response = await fetch("data/components.json");
+      if (!response.ok) throw new Error("Component data unavailable");
+      data = await response.json();
+    }
     await Promise.all(
       planes.map(async (p) => {
         const image = new Image();
-        image.src = "data/" + p + ".png";
+        image.src = bundle ? bundle.images[p] : "data/" + p + ".png";
         await image.decode();
         images[p] = image;
       }),
@@ -623,6 +630,9 @@ async function loadViewer() {
       id: component.id,
       points: component.voxels.map(nativeToRas),
     }));
+    element("selection-stats").textContent =
+      `${data.groups.retained} selectable components met this scan’s bilateral 90th-percentile volume cutoff of ` +
+      `${data.groups.cutoffMm3.toFixed(2)} mm³`;
     state.data = data;
     element("loading").hidden = true;
     element("viewer").hidden = false;

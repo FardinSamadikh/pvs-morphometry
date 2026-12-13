@@ -46,27 +46,12 @@ At this resolution a one-voxel-thick object has a minimum center-to-background-c
 
 ## Reproduce the figures and measurements
 
-From the repository root, download the two versioned inputs directly from OpenNeuro. The script checks both files’ SHA-256 hashes and their physical grids. Supply the included hemispheric WM map to recreate the numerical outputs and figures.
+From the repository root, run the following command.
 
 ```sh
-python -m pip install -r requirements-example.txt
-mkdir -p run/pvs-sub001
-DATA=run/pvs-sub001
-HERE=walkthrough/acquired
-SOURCE=https://openneuro.org/crn/datasets/ds005595/snapshots/1.0.0/files
-curl -fL "$SOURCE/sub-001:anat:sub-001_T2w.nii.gz" -o "$DATA/t2.nii.gz"
-curl -fL "$SOURCE/derivatives:mask:sub-001:sub-001_desc-mask_PVS.nii.gz" -o "$DATA/pvs.nii.gz"
-python "$HERE/analyze.py" --t2 "$DATA/t2.nii.gz" --pvs "$DATA/pvs.nii.gz" \
-  --wm "$HERE/wm-hemispheres.nii.gz" --output "$DATA/reproduced"
+python3 run_example.py
 ```
 
-To regenerate the WM mask, run the official FreeSurfer SynthSeg command on the original T2, then pass the segmentation file to the same script. This run used the official implementation at commit `621781f8fcc9e2d4a3cd07efbebc67358d2576e3`, with FreeSurfer’s `synthseg_robust_2.0.h5` and `synthseg_qc_2.0.h5`. [Official implementation](https://github.com/freesurfer/freesurfer/blob/621781f8fcc9e2d4a3cd07efbebc67358d2576e3/mri_synthseg/mri_synthseg) · [FreeSurfer usage](https://surfer.nmr.mgh.harvard.edu/fswiki/SynthSeg)
-
-```sh
-mri_synthseg --i "$DATA/t2.nii.gz" --o "$DATA/synthseg.nii.gz" \
-  --robust --qc "$DATA/qc.csv" --cpu --threads 4 --noaddctab
-python "$HERE/analyze.py" --t2 "$DATA/t2.nii.gz" --pvs "$DATA/pvs.nii.gz" \
-  --synthseg "$DATA/synthseg.nii.gz" --output "$DATA/rebuilt"
-```
+The launcher downloads the paired T2 and PVS annotation, checks their hashes and physical grids, downloads the pinned CPU segmentation program and model weights, and runs SynthSeg-robust with automated QC. It extracts labels 2 and 41 and resamples them onto the original T2/PVS grid using nearest-neighbor interpolation. The resulting `run/example/wm-hemispheres.nii.gz` supplies every subsequent measurement and display. The launcher then renders the PNGs, GIF and standalone `run/example/viewer.html`. The cache allows a repeat run with previously verified inputs and anatomical labels. [Launcher and custom-scan instructions](../../README.md#run-the-acquired-mri-example) · [Pinned SynthSeg implementation](https://github.com/freesurfer/freesurfer/blob/621781f8fcc9e2d4a3cd07efbebc67358d2576e3/mri_synthseg/mri_synthseg)
 
 Chai et al. released the T2 and PVS annotation under CC0. HCP-Aging acquisition was supported by NIH U01AG052564. The figures, derived WM map and morphometry tables were generated from that public release. The regional analysis used NiBabel 5.5.0, NumPy 2.5.5, SciPy 1.18.1, scikit-image 0.26.0 and Matplotlib 3.11.2. [Release metadata, authors and license](https://raw.githubusercontent.com/OpenNeuroDatasets/ds005595/1.0.0/dataset_description.json) · [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/)

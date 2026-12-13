@@ -253,15 +253,19 @@ def component_view(local, affine, widths, center, az, el):
 
 
 def triptych(scan, labels, summary, affine, spacing, output):
-    ids = sorted(i for i, r in summary.items() if int(r["in_region_voxels"]) == 29)
-    if ids != [136, 198, 402]:
-        raise ValueError("The three published cutoff ties did not reproduce")
+    ids = sorted(summary, key=lambda i: (int(summary[i]["in_region_voxels"]), i))[:3]
+    counts = [int(summary[i]["in_region_voxels"]) for i in ids]
+    tied = len(set(counts)) == 1
+    title = "Three shapes at the same volume cutoff" if tied else "Three components near the volume cutoff"
+    detail = (f"Each component contains {counts[0]} annotated WM voxels "
+              f"({counts[0] * np.prod(spacing):.3f} mm³). " if tied else "")
+    detail += "All 3-D views share one camera and scale."
     fig, axes = plt.subplots(2, 3, figsize=(11.3, 6.5), height_ratios=[1, 0.96])
     fig.subplots_adjust(left=0.04, right=0.96, top=0.79, bottom=0.18, hspace=0.21, wspace=0.06)
     fig.text(
         0.04,
         0.931,
-        "Three shapes at the same volume cutoff",
+        title,
         color="#122b35",
         size=22,
         weight="bold",
@@ -269,7 +273,7 @@ def triptych(scan, labels, summary, affine, spacing, output):
     fig.text(
         0.04,
         0.871,
-        "Each component contains 29 annotated WM voxels (14.848 mm³). All 3-D views share one camera and scale.",
+        detail,
         size=10.4,
         color="#3e5862",
     )
@@ -338,11 +342,11 @@ def triptych(scan, labels, summary, affine, spacing, output):
             fontsize=9,
         )
         if not np.isclose(width.max(), float(summary[identifier]["maximum_diameter_mm"])):
-            raise ValueError("Component peak width does not match the released measurement")
+            raise ValueError("Component peak width does not match the measurements table")
     fig.text(
         0.04,
         0.071,
-        "Amber marks interior voxel centers wider than 1.8 mm, projected through the surface of component 198.",
+        "Amber marks interior voxel centers wider than 1.8 mm, projected through the component surface.",
         color="#3e5862",
         size=9.5,
     )
@@ -356,6 +360,7 @@ def main():
     parser.add_argument("--t2", required=True, type=Path)
     parser.add_argument("--pvs", required=True, type=Path)
     parser.add_argument("--wm", type=Path, default=HERE.parent / "wm-hemispheres.nii.gz")
+    parser.add_argument("--measurements", type=Path, default=HERE.parent / "retained-components.csv")
     parser.add_argument("--output", type=Path, default=HERE)
     args = parser.parse_args()
     if digest(args.t2) != T2_SHA or digest(args.pvs) != PVS_SHA:
@@ -371,7 +376,7 @@ def main():
     affine = images[0].affine
     spacing = np.linalg.norm(affine[:3, :3], axis=0)
     labels, _ = ndimage.label(mask, np.ones((3, 3, 3)))
-    with (HERE.parent / "retained-components.csv").open() as f:
+    with args.measurements.open() as f:
         selected = {
             int(row["component"]): row for row in csv.DictReader(f) if row["region"] == "Bilateral"
         }

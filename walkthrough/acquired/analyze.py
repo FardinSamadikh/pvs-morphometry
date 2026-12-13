@@ -14,7 +14,7 @@ from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from pvs_morphometry import load_masks, measure
-from figures import draw_anatomy, draw_diameter, draw_selection
+from figures import draw_anatomy, draw_custom_qc, draw_diameter, draw_selection
 
 
 T2_SHA = "65695d607b32cd1b37e692428fe1dcda58fe8321e360b22cec2d1eb33e0c806c"
@@ -25,9 +25,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def write_table(path, rows):
+def write_table(path, rows, fields=None):
     with path.open("w", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(out, fieldnames=fields or list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -47,7 +47,7 @@ def generate_wm(seg_path, reference, destination):
 
 
 def read_inputs(args):
-    if digest(args.t2) != T2_SHA or digest(args.pvs) != PVS_SHA:
+    if not args.new_scan and (digest(args.t2) != T2_SHA or digest(args.pvs) != PVS_SHA):
         raise ValueError(
             "Expected the two original OpenNeuro ds005595 v1.0.0 sub-001 files."
         )
@@ -59,11 +59,11 @@ def read_inputs(args):
     # This loader checks spatial units, grid agreement and orthogonality.
     arrays, spacing = load_masks([args.pvs, wm_path, args.t2])
     annotation, hemispheres, scan = arrays
-    if set(np.unique(annotation)) != {0, 1} or set(np.unique(hemispheres)) != {0, 1, 2}:
+    if not np.isin(annotation, (0, 1)).all() or set(np.unique(hemispheres)) != {0, 1, 2}:
         raise ValueError(
             "Expected a binary PVS mask and white-matter labels 0, 1 and 2."
         )
-    if nib.aff2axcodes(reference.affine) != ("R", "A", "S"):
+    if not args.new_scan and nib.aff2axcodes(reference.affine) != ("R", "A", "S"):
         raise ValueError(
             "The example display requires the original right–anterior–superior orientation."
         )
@@ -78,7 +78,7 @@ def analyze(args):
     summary, retained_rows = [], []
     for name, region in regions.items():
         report = measure(pvs, wm, spacing, region)
-        if report["status"] != "ok":
+        if not args.new_scan and report["status"] != "ok":
             raise ValueError(f"{name}: {report['status']}")
         summary.append(
             {
@@ -92,11 +92,25 @@ def analyze(args):
                 },
             }
         )
+        if args.new_scan:
+            summary[-1]["status"] = report["status"]
         retained_rows.extend(
             {"region": name, **r} for r in report["retained_components"]
         )
     write_table(args.output / "regional-measurements.csv", summary)
-    write_table(args.output / "retained-components.csv", retained_rows)
+    retained_fields = ["region", "component", "volume_mm3", "in_region_voxels",
+                       "skeleton_voxels", "maximum_diameter_mm", "mean_diameter_mm"]
+    write_table(args.output / "retained-components.csv", retained_rows, retained_fields)
+    if args.new_scan:
+        # Custom scans may have any native orientation, field of view or component count.
+        reference = nib.load(args.t2)
+        draw_custom_qc(scan, pvs, hemispheres, reference.affine, args.output)
+        info = {"shape": list(scan.shape), "voxel_spacing_mm": spacing.tolist(),
+                "affine_ras_mm": reference.affine.tolist(), "wm_hemispheres_sha256": digest(wm_path),
+                "pvs_voxels": int(pvs.sum()), "pvs_voxels_inside_wm": int((pvs & wm).sum()),
+                "region_status": {row["region"]: row["status"] for row in summary}}
+        (args.output / "qc.json").write_text(json.dumps(info, indent=2, allow_nan=False) + "\n")
+        return
 
     labels, n = ndi.label(pvs & wm, structure=np.ones((3, 3, 3), dtype=bool))
     sizes = np.bincount(labels.ravel(), minlength=n + 1)
@@ -162,5 +176,6 @@ if __name__ == "__main__":
     inputs.add_argument(
         "--synthseg", type=Path, help="Full SynthSeg segmentation from the source T2"
     )
+    p.add_argument("--new-scan", action="store_true", help="Measure an individual scan and draw its native MRI QC.")
     p.add_argument("--output", type=Path, required=True)
     analyze(p.parse_args())

@@ -158,7 +158,7 @@ def make_sprites(scan, wm, components, output):
 
 def build(args):
     args.output.mkdir(parents=True, exist_ok=True)
-    qc = json.loads((ACQUIRED / "qc.json").read_text())
+    qc = json.loads(args.qc.read_text())
     for source, key in ((args.t2, "t2_sha256"), (args.pvs, "annotation_sha256"),
                         (args.wm, "wm_hemispheres_sha256")):
         if hashlib.sha256(source.read_bytes()).hexdigest() != qc[key]:
@@ -171,10 +171,10 @@ def build(args):
     wm = hemispheres > 0
     metrics = measure(annotation, wm, spacing)
     retained = metrics["retained_components"]
-    with (ACQUIRED / "retained-components.csv").open() as file:
+    with args.measurements.open() as file:
         original_rows = {int(r["component"]): r for r in csv.DictReader(file) if r["region"] == "Bilateral"}
     if set(original_rows) != {r["component"] for r in retained}:
-        raise ValueError("Retained components differ from published bilateral measurements")
+        raise ValueError("Retained components differ from the bilateral measurements table")
 
     labels, count = ndi.label((annotation != 0) & wm, np.ones((3, 3, 3), dtype=bool))
     sizes = np.bincount(labels.ravel())
@@ -208,5 +208,7 @@ if __name__ == "__main__":
     parser.add_argument("--t2", required=True, type=Path, help="OpenNeuro sub-001 native T2-weighted MRI")
     parser.add_argument("--pvs", required=True, type=Path, help="Released matching PVS mask")
     parser.add_argument("--wm", type=Path, default=ACQUIRED / "wm-hemispheres.nii.gz")
+    parser.add_argument("--qc", type=Path, default=ACQUIRED / "qc.json")
+    parser.add_argument("--measurements", type=Path, default=ACQUIRED / "retained-components.csv")
     parser.add_argument("--output", type=Path, default=HERE / "data")
     build(parser.parse_args())

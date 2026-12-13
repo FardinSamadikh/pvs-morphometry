@@ -231,3 +231,49 @@ def draw_diameter(scan, labels, idx, spacing, result, output):
         color=MUTED,
     )
     save(fig, output, "03-distance-and-skeleton.png")
+
+
+def draw_custom_qc(scan, pvs, hemispheres, affine, output):
+    """Show three cardinal views through an annotated WM voxel (or the WM center)."""
+    import nibabel as nib
+
+    orient = nib.orientations.io_orientation(affine)
+    t2, annotation, wm = [nib.orientations.apply_orientation(x, orient)
+                          for x in (scan, pvs, hemispheres)]
+    spacing = nib.affines.voxel_sizes(affine)[np.argsort(orient[:, 0])]
+    target = np.argwhere(annotation & (wm > 0))
+    if not len(target):
+        anchor = np.rint(ndi.center_of_mass(wm > 0)).astype(int)
+    else:
+        center = np.median(target, axis=0)
+        anchor = target[np.argmin(np.sum((target - center) ** 2, axis=1))]
+    # Include cortex and adjacent CSF so a WM-only intensity window does not
+    # saturate the anatomical landmarks used to check registration.
+    coarse = np.s_[::2, ::2, ::2]
+    context = ndi.binary_dilation(wm[coarse] > 0, iterations=5)
+    intensities = t2[coarse][context] if context.any() else t2[wm > 0]
+    window = np.percentile(intensities, [2, 99])
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.8))
+    for ax, axis, title, directions in zip(axes, (2, 1, 0), ("Axial", "Coronal", "Sagittal"),
+                                          (("L", "R"), ("L", "R"), ("P", "A"))):
+        a = np.take(t2, anchor[axis], axis=axis).T
+        m = np.take(wm, anchor[axis], axis=axis).T
+        v = np.take(annotation, anchor[axis], axis=axis).T
+        ax.imshow(a, cmap="gray", origin="lower", vmin=window[0], vmax=window[1])
+        for mask, color in [(m == 1, "#6cd2ee"), (m == 2, "#92d5a4")]:
+            if mask.any() and not mask.all():
+                ax.contour(mask.astype(float), [.5], colors=[color], linewidths=.55)
+        paint(ax, v & (m > 0), "#ffae46", .8)
+        for pos, label in zip((.03, .93), directions):
+            ax.text(pos, .95, label, transform=ax.transAxes, color="white",
+                    bbox=dict(facecolor="#18222b", alpha=.65, edgecolor="none"), fontsize=8)
+        horizontal, vertical = [i for i in range(3) if i != axis]
+        ax.set_aspect(spacing[vertical] / spacing[horizontal])
+        ax.set_title(title, loc="left")
+        ax.axis("off")
+    fig.suptitle("Cerebral white matter and PVS annotation on the input T2", weight="bold")
+    fig.text(.05, .055, "Left cerebral WM (blue)     Right cerebral WM (green)     Annotated PVS inside WM (amber)",
+             color="#304c58", fontsize=10)
+    fig.subplots_adjust(left=.035, right=.98, wspace=.08, top=.86, bottom=.13)
+    fig.savefig(output / "regions-qc.png", dpi=145, facecolor="white")
+    plt.close(fig)

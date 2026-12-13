@@ -1,8 +1,30 @@
 # Perivascular space diameter and regional volume P90
 
-Given an existing perivascular space (PVS) segmentation, this Python module measures the largest segmented components within one scan and measurement region. It selects components by their **volume** and calculates their **diameter** in millimeters. The demo creates a synthetic mask in memory.
+Given an existing perivascular space (PVS) segmentation, this Python module measures the largest segmented components within one scan and measurement region. It selects components by their **volume** and calculates their **diameter** in millimeters.
 
 In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
+
+## Run the acquired MRI example
+
+From the repository root, run one command with Python 3.9–3.12.
+
+```sh
+python3 run_example.py
+```
+
+To run BOLD–CSF, PVS and QSM together, use `python3 run_all_examples.py` from this checkout. It runs each project in turn, shares downloads and segmentation software, and clones any missing projects beside this repository. Existing checkouts are preserved. [Combined launcher](run_all_examples.py)
+
+The first run downloads the versioned T2 MRI and its manually refined PVS annotation from OpenNeuro. It installs the analysis and CPU segmentation dependencies in a private cache and downloads approximately 265 MB of SynthSeg model weights. The command runs SynthSeg-robust on the T2, maps left and right cerebral white matter to the native PVS grid, computes bilateral and hemisphere-specific measurements, and renders the figures and viewer. The first run needs internet access and several GB of free disk space. The launcher can install a private prebuilt segmentation environment when the host Python or compiler is unsuitable. Subsequent runs reuse verified inputs and the scan’s segmentation.
+
+Open **`run/example/viewer.html`** directly in a browser to rotate the measured components and view their original T2 sections offline. The output folder also contains the regional CSVs, `wm-hemispheres.nii.gz` (1 = left, 2 = right), segmentation QC, the gallery, and a manifest with input hashes and software versions. [Acquired scan and measurements](walkthrough/acquired/README.md)
+
+### Run your own scan
+
+```sh
+python3 run_example.py --t2 subject_T2w.nii.gz --pvs subject_pvs.nii.gz --output run/subject
+```
+
+Supply a whole-brain 3-D anatomical T2 MRI and an existing binary PVS annotation on the same orthogonal voxel grid with spatial units declared in mm. The command generates the cerebral white-matter masks from that subject’s T2. It writes regional measurements, component widths, segmentation QC and a three-plane overlay on the original MRI in `run/subject/regions-qc.png`. Regions with fewer than ten eligible components receive an explicit status in the regional CSV. The gallery and offline 3D viewer reproduce the public example. The PVS annotation itself is an input in both modes. Use `--cache PATH` to choose the download and model cache or `--threads N` to set segmentation CPU threads.
 
 ## Explore the measured spaces in 3D
 
@@ -39,28 +61,17 @@ python -m pip install -r requirements-example.txt
 python plot_example.py
 ```
 
-## Run the example
+## Use the measurement module with existing masks
 
-From this directory, create a Python environment and run:
+With the dependencies in `requirements.txt` installed, these lower-level commands support an in-memory phantom or an existing binary white-matter mask and optional ROI.
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
 python pvs_morphometry.py --demo
-python -m unittest -v
-```
-
-The example has ten separate digital rods with volumes of 2 through 11 mm³. The linearly interpolated 90th percentile (P90) is 10.1 mm³, so the 11 mm³ rod contributes to the reported diameter. On the 1 mm isotropic grid its center-to-background-voxel-center diameter is 2 mm. This illustrates how a long, thin structure can pass a volume threshold.
-
-## Measure your masks
-
-```sh
 python pvs_morphometry.py --pvs pvs_mask.nii.gz --wm white_matter.nii.gz
 python pvs_morphometry.py --pvs pvs_mask.nii.gz --wm white_matter.nii.gz --region roi.nii.gz > measurements.json
 ```
 
-Supply binary 3-D NIfTI masks containing 0 and 1. All images must share shape and affine, use millimeters, and have orthogonal voxel axes. Rotation, reflection and anisotropic voxel spacing are supported. Prepare segmentation and registration upstream. Run the command separately for each participant, visit, contrast and region to obtain that scan's own regional volume cutoff.
+Supply binary 3-D masks containing 0 and 1. All images must share shape and affine, use millimeters, and have orthogonal voxel axes. Rotation, reflection and anisotropic voxel spacing are supported. The phantom has ten separate digital rods with volumes of 2 through 11 mm³. Its P90 is 10.1 mm³. The 11 mm³ rod has a digital width of 2 mm on the 1 mm isotropic grid.
 
 ## Definitions
 

@@ -1,2 +1,5 @@
 -r requirements.txt
 matplotlib>=3.7,<4
+pillow>=9.1
+# The final NumPy 2 wheel for macOS ARM/Python 3.9 raises spurious Accelerate matmul warnings.
+numpy==1.26.4; sys_platform == "darwin" and platform_machine == "arm64" and python_version == "3.9"

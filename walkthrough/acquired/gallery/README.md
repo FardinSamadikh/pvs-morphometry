@@ -24,13 +24,12 @@ All three components tied at the cutoff of **29 voxels (14.848 mm³)**. The top 
 
 ## Reproduce the gallery
 
-From the repository root, download the T2 and PVS files as described in the acquired-data walkthrough and run the command below. It checks the input hashes, recomputes all volume-selected component IDs, checks the widths of the three cutoff ties, and writes both static images and the rotating GIF. Matplotlib’s Pillow dependency supplies the raster drawing and GIF encoder. [Input download commands](../README.md#reproduce-the-figures-and-measurements) · [Rendering code](render.py)
+From the repository root, run:
 
 ```sh
-python -m pip install -r requirements-example.txt
-python walkthrough/acquired/gallery/render.py \
-  --t2 run/pvs-sub001/t2.nii.gz --pvs run/pvs-sub001/pvs.nii.gz \
-  --output run/pvs-gallery
+python3 run_example.py
 ```
+
+The launcher acquires the paired T2 and PVS files, regenerates the white-matter masks, measures the components and sends those results to the renderer. Both PNGs and the rotating GIF appear under `run/example/gallery/`. The renderer checks the measured IDs and the digital widths of the selected components. [Full workflow](../README.md#reproduce-the-figures-and-measurements) · [Rendering code](render.py)
 
 Chai et al. released the T2 and the white-matter PVS annotation under CC0. HCP-Aging acquisition was supported by NIH U01AG052564. The displays combine those inputs with the subject-specific cerebral white-matter map and this repository’s morphometry results. [Dataset credit and licensing](https://raw.githubusercontent.com/OpenNeuroDatasets/ds005595/1.0.0/dataset_description.json) · [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/)

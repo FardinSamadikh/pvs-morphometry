@@ -16,14 +16,12 @@ Open components 136, 198 and 402. Each contains 29 voxels. Component 198 has the
 
 ## Run or rebuild the viewer
 
-The repository includes the data needed for the interactive views. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/walkthrough/acquired/viewer/`.
-
-To regenerate the viewer data, first obtain the two versioned inputs using the commands in the [acquired scan guide](../README.md#reproduce-the-figures-and-measurements). Then run the following from the repository root.
+From the repository root, run:
 
 ```sh
-python -m pip install -r requirements-example.txt
-python walkthrough/acquired/viewer/build_data.py \
-  --t2 run/pvs-sub001/t2.nii.gz --pvs run/pvs-sub001/pvs.nii.gz
+python3 run_example.py
 ```
+
+Open **`run/example/viewer.html`** directly in your browser. The launcher regenerates the white-matter masks and component measurements, then embeds the 3D data, T2 sections and controls in the HTML file so the viewer works offline. The same interface is also hosted on GitHub Pages. [Reproduce the acquired scan](../README.md#reproduce-the-figures-and-measurements) · [Open hosted viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/)
 
 Chai and colleagues released the acquired T2 and manually refined PVS annotations under CC0. The 3D meshes, T2 sections and overlay coordinates were generated from their release and this repository’s white-matter mask. [Source data and credit](https://doi.org/10.18112/openneuro.ds005595.v1.0.0) · [Asset generator](build_data.py)
