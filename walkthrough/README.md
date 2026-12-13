@@ -6,6 +6,8 @@ All five figures come from the same programmatic phantom. Its voxel spacings alo
 
 ## 1. Intersect the masks and define the region
 
+To see a segmented perivascular space on MRI, select a component in the interactive viewer on my portfolio. The viewer places that component on matched T1 and heavily T2-weighted images. The phantom below makes its own component boundaries and distances explicit. [Open the PVS study viewer](https://fardinsamadikh.github.io/#pvs-study)
+
 Start with a binary PVS segmentation and a binary white-matter (WM) mask on the same grid. Keep PVS voxels that fall in white matter. The two-voxel mark at the upper left of the input disappears at this step. The optional region of interest (ROI) defines which white matter belongs to the regional analysis. Here the ROI extends to the dashed line at x = 18 mm.
 
 ![Three matched projections show the input PVS mask, the mask intersected with white matter, and whole-component assignments to the shaded region left of x = 18 mm.](01-masks-and-region.png)
