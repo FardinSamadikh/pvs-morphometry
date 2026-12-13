@@ -1,0 +1,112 @@
+{
+  "roi": {
+    "status": "ok",
+    "voxel_spacing_mm": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "region_volume_mm3": 4105.5,
+    "all_pvs_fraction_percent": 1.6989404457435149,
+    "minimum_component_voxels": 2,
+    "eligible_components": 10,
+    "volume_p90_mm3": 16.875,
+    "retained_count": 2,
+    "retained_fraction_percent": 0.6667884545122397,
+    "mean_maximum_diameter_mm": 2.25,
+    "mean_diameter_mm": 1.6388888888888888,
+    "empty_skeletons": 0,
+    "retained_components": [
+      {
+        "component": 9,
+        "volume_mm3": 16.875,
+        "in_region_voxels": 28,
+        "skeleton_voxels": 45,
+        "maximum_diameter_mm": 1.5,
+        "mean_diameter_mm": 1.4777777777777779
+      },
+      {
+        "component": 10,
+        "volume_mm3": 16.875,
+        "in_region_voxels": 45,
+        "skeleton_voxels": 5,
+        "maximum_diameter_mm": 3.0,
+        "mean_diameter_mm": 1.8
+      }
+    ]
+  },
+  "whole_wm": {
+    "status": "ok",
+    "voxel_spacing_mm": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "region_volume_mm3": 8090.25,
+    "all_pvs_fraction_percent": 1.6269583758227497,
+    "minimum_component_voxels": 2,
+    "eligible_components": 13,
+    "volume_p90_mm3": 22.275000000000006,
+    "retained_count": 2,
+    "retained_fraction_percent": 0.6674701029016409,
+    "mean_maximum_diameter_mm": 3.0,
+    "mean_diameter_mm": 2.238095238095238,
+    "empty_skeletons": 0,
+    "retained_components": [
+      {
+        "component": 13,
+        "volume_mm3": 23.625,
+        "in_region_voxels": 63,
+        "skeleton_voxels": 7,
+        "maximum_diameter_mm": 3.0,
+        "mean_diameter_mm": 2.142857142857143
+      },
+      {
+        "component": 14,
+        "volume_mm3": 30.375,
+        "in_region_voxels": 81,
+        "skeleton_voxels": 9,
+        "maximum_diameter_mm": 3.0,
+        "mean_diameter_mm": 2.3333333333333335
+      }
+    ]
+  },
+  "sparse_roi": {
+    "status": "fewer_than_10_eligible_components",
+    "voxel_spacing_mm": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "region_volume_mm3": 879.375,
+    "all_pvs_fraction_percent": 1.9189765458422174,
+    "minimum_component_voxels": 2,
+    "eligible_components": 1,
+    "volume_p90_mm3": null,
+    "retained_count": null,
+    "retained_fraction_percent": null,
+    "mean_maximum_diameter_mm": null,
+    "mean_diameter_mm": null,
+    "empty_skeletons": null,
+    "retained_components": []
+  },
+  "empty_roi": {
+    "status": "empty_region",
+    "voxel_spacing_mm": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "region_volume_mm3": 0.0,
+    "all_pvs_fraction_percent": null,
+    "minimum_component_voxels": 2,
+    "eligible_components": 0,
+    "volume_p90_mm3": null,
+    "retained_count": null,
+    "retained_fraction_percent": null,
+    "mean_maximum_diameter_mm": null,
+    "mean_diameter_mm": null,
+    "empty_skeletons": null,
+    "retained_components": []
+  }
+}

@@ -1,0 +1,15 @@
+name,label,voxels,in_roi_voxels,volume_mm3,eligible,retained
+Diagonal,1,3,3,1.125,True,False
+Rod 2,2,6,6,2.25,True,False
+Rod 3,3,9,9,3.375,True,False
+Rod 4,4,12,12,4.5,True,False
+Rod 5,5,15,15,5.625,True,False
+Rod 6,6,18,18,6.75,True,False
+Rod 7,7,21,21,7.875,True,False
+Rod 8,8,24,24,9.0,True,False
+Crossing rod,9,45,28,16.875,True,True
+Thick rod,10,45,45,16.875,True,True
+Half overlap,12,8,4,3.0,False,False
+Outer 63,13,63,0,23.625,False,False
+Outer 81,14,81,0,30.375,False,False
+Singleton,11,1,1,0.375,False,False

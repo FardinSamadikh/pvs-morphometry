@@ -4,6 +4,12 @@ Given an existing perivascular space (PVS) segmentation, this Python module meas
 
 In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
 
+## Follow one mask through the measurements
+
+A synthetic rod crosses a regional boundary. Follow its voxels through 3-D labeling, volume P90 selection, diameter estimation and the final regional fractions. [Open the five-stage illustrated walkthrough](walkthrough/README.md)
+
+[![Walkthrough preview showing the synthetic thick rod's distance map, its five skeleton voxels, and measured diameters along the skeleton.](walkthrough/04-distance-and-skeleton.png)](walkthrough/README.md)
+
 ## Synthetic result
 
 Two rods in this ten-component phantom tie at the regional volume P90 of **5.625 mm³**. Each occupies 45 voxels on a 0.5 mm isotropic grid. The long rod (45 × 1 × 1 voxels) has a maximum diameter of **1.0 mm**. The shorter rod (5 × 3 × 3 voxels) reaches **2.0 mm**. Their mean diameters along the skeleton are 1.0 and 1.6 mm, respectively.
