@@ -4,6 +4,14 @@ Given an existing perivascular space (PVS) segmentation, this Python module meas
 
 In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
 
+## Explore the measured spaces in 3D
+
+**[Open the interactive PVS viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/)**. Select one of the 36 volume-selected components to rotate its 3D mask, inspect its width and skeleton, and locate it in axial, coronal and sagittal views of the acquired T2 scan.
+
+[![Rotating view of the annotated PVS distribution inside the white-matter outline. Amber structures meet the bilateral volume P90. Select the image to open the interactive viewer.](walkthrough/acquired/gallery/pvs-turntable.gif)](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/)
+
+Three components sit exactly at the volume cutoff. Each contains 29 voxels (**14.848 mm³**), yet their maximum digital widths range from **1.60 to 2.26 mm**. Compare them at one scale in the gallery, or open each on the MRI. [Three shapes at the same volume](walkthrough/acquired/gallery/README.md) · [Component 136](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/?component=136) · [Component 198](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/?component=198) · [Component 402](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/?component=402) · [Still image of the whole white-matter distribution](walkthrough/acquired/gallery/white-matter-pvs-3d.png)
+
 ## PVS measurements on an acquired T2-weighted brain scan
 
 [![An acquired T2-weighted MRI shown beside the published PVS annotations, the estimated white-matter boundary and the PVS components retained by volume.](walkthrough/acquired/01-acquired-mask.png)](walkthrough/acquired/README.md)

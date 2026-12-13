@@ -2,6 +2,12 @@
 
 This example uses the acquired T2-weighted MRI and matching, manually refined white-matter perivascular space (PVS) annotation for **sub-001** in OpenNeuro **ds005595 v1.0.0**. It uses the first indexed scan from the 200-participant release. Chai and colleagues created the upstream labels using automated initialization followed by human refinement. This walkthrough supplies the white-matter denominator and measures the labeled structures with the repository’s morphometry code. [Versioned dataset](https://doi.org/10.18112/openneuro.ds005595.v1.0.0) · [Chai et al., dataset methods, preprint](https://doi.org/10.1101/2025.03.19.25324269)
 
+## Explore the 3D anatomy
+
+[![Two oblique views of all annotated PVS components that intersect white matter on this scan. The 36 components at or above the bilateral volume threshold are highlighted.](gallery/white-matter-pvs-3d.png)](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/)
+
+Open the viewer to rotate a component, compare its peak and skeleton-based widths, and inspect the corresponding T2 sections. The gallery shows three components with the same volume at a common physical scale. [Open the interactive viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/) · [Gallery and rendering method](gallery/README.md)
+
 ## Locate the annotation on the T2 image
 
 ![The acquired T2 slice is shown without overlay, with the white-matter outline and PVS annotation, and with volume-selected components highlighted.](01-acquired-mask.png)

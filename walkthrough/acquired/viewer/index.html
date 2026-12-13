@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c2029" />
+    <title>Perivascular spaces in 3D · Fardin Sk Mehr</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="viewer.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="https://fardinsamadikh.github.io/">Fardin Sk Mehr <span aria-hidden="true">↗</span></a
+      ><a class="mast-project" href="https://github.com/FardinSamadikh/pvs-morphometry"
+        >PVS morphometry on GitHub <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Perivascular spaces in 3D</h1>
+          <p>
+            Rotate a labeled space, inspect its centerline, and locate it on the acquired T2-weighted MRI.
+          </p>
+        </div>
+        <div class="scan"><span>HCP-Aging · sub-001</span><span>0.8 mm isotropic T2</span></div>
+      </div>
+      <p id="loading" role="status">Loading measured components and MRI slices…</p>
+      <noscript
+        ><p>
+          Enable JavaScript to rotate the models.
+          <a href="https://github.com/FardinSamadikh/pvs-morphometry/blob/main/walkthrough/acquired/README.md"
+            >View the figures and measurements</a
+          >.
+        </p></noscript
+      >
+      <section id="viewer" aria-label="Interactive PVS viewer" hidden>
+        <div class="selection">
+          <div class="choose">
+            <label for="hemisphere">Hemisphere</label
+            ><select id="hemisphere">
+              <option value="All">Both hemispheres</option>
+              <option value="Left">Left only</option>
+              <option value="Right">Right only</option>
+            </select>
+          </div>
+          <div class="choose component-choice">
+            <label for="component">Retained component</label>
+            <div class="picker">
+              <button id="previous" class="step" aria-label="Previous component" title="Previous component">
+                ‹</button
+              ><select id="component"></select
+              ><button id="next" class="step" aria-label="Next component" title="Next component">›</button>
+            </div>
+          </div>
+          <dl class="metrics">
+            <div>
+              <dt>Volume</dt>
+              <dd id="volume"></dd>
+            </div>
+            <div>
+              <dt>Max width</dt>
+              <dd id="maximum"></dd>
+            </div>
+            <div>
+              <dt>Mean skeleton width</dt>
+              <dd id="mean"></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="panels">
+          <section class="card model-card">
+            <div class="panel-head">
+              <h2>3D geometry</h2>
+              <div class="tabs" aria-label="3D view">
+                <button id="object-view" aria-pressed="true">Component</button
+                ><button id="brain-view" aria-pressed="false">Whole brain</button>
+              </div>
+            </div>
+            <div class="space">
+              <canvas
+                id="scene"
+                tabindex="0"
+                aria-label="Rotatable 3D view. Arrow keys rotate, plus and minus zoom, Home resets."
+              ></canvas>
+              <div class="scene-label"><span id="model-label"></span><span id="model-sub"></span></div>
+              <div class="scene-buttons">
+                <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button
+                ><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button
+                ><button id="reset" aria-label="Reset 3D view" title="Reset 3D view">↺</button>
+              </div>
+              <div class="legend" id="color-key">
+                <span>Local width <b id="color-range"></b></span><i></i>
+              </div>
+              <div class="context-key" id="context-key" hidden>
+                <i></i>All PVS voxels <i></i>P90 selection
+              </div>
+            </div>
+            <div class="tools">
+              <div id="shape-tools">
+                <label><input type="checkbox" id="color" checked /> Width colors</label
+                ><label><input type="checkbox" id="skeleton" checked /> Skeleton</label>
+              </div>
+              <span id="gesture">Drag to rotate · scroll to zoom</span>
+            </div>
+          </section>
+          <section class="card anatomy-card">
+            <div class="panel-head">
+              <h2>T2 anatomy</h2>
+              <label class="overlay"><input type="checkbox" id="overlay" checked /> Mask</label>
+            </div>
+            <div class="anatomy-space">
+              <canvas id="mri" aria-label="Acquired MRI section with the selected component marked"></canvas>
+              <div class="scene-label"><span id="plane-label"></span><span id="slice-label"></span></div>
+              <button id="detail" class="mri-tool" aria-pressed="false">Magnify region</button>
+            </div>
+            <div class="plane-tools">
+              <div class="tabs plane-tabs" aria-label="MRI plane">
+                <button data-plane="axial" aria-pressed="true">Axial</button
+                ><button data-plane="coronal" aria-pressed="false">Coronal</button
+                ><button data-plane="sagittal" aria-pressed="false">Sagittal</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p id="accessible-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <section class="method">
+          <div>
+            <h2>What is being measured?</h2>
+            <p>
+              The 36 selectable components met this scan’s bilateral 90th-percentile volume cutoff of 14.85
+              mm³. Both the volume and width estimates use the labeled voxels within cerebral white matter.
+            </p>
+          </div>
+          <div>
+            <p>
+              Local width is twice the distance to the nearest background voxel center. The skeleton mean
+              samples that width along the thinned mask. The gold ring locates one maximum-width voxel inside
+              the component. The MRI overlay shows the selected component on one native section.
+            </p>
+            <a
+              href="https://github.com/FardinSamadikh/pvs-morphometry/blob/main/walkthrough/acquired/README.md"
+              >Read the measurements and quality checks <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      Acquired T2 and manually refined PVS annotations by Chai et al.
+      <a href="https://doi.org/10.18112/openneuro.ds005595.v1.0.0"
+        >OpenNeuro ds005595 v1.0.0 <span aria-hidden="true">↗</span></a
+      >
+      · CC0
+    </footer>
+  </body>
+</html>
