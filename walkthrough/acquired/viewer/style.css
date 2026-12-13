@@ -40,8 +40,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 .masthead,
-main,
-footer {
+main {
   max-width: 1310px;
   margin: auto;
   padding-left: clamp(16px, 4vw, 60px);
@@ -416,13 +415,6 @@ h2 {
 .method a {
   font-weight: 600;
   text-decoration: none;
-}
-footer {
-  padding-top: 14px;
-  padding-bottom: 27px;
-  color: var(--secondary);
-  font-size: 0.71rem;
-  line-height: 1.6;
 }
 .sr-only {
   position: absolute;

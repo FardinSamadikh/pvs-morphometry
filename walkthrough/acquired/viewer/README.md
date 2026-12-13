@@ -1,6 +1,6 @@
 # Explore a measured PVS component in 3D
 
-[Open the interactive viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/). Each selectable object is a labeled component from the HCP-Aging T2 scan used in the acquired-data walkthrough. The bilateral P90 volume cutoff retained 36 of 343 eligible components. The whole-mask locator includes all 425 connected components after the white-matter intersection, including 82 singletons. [Acquired scan and measurement definitions](../README.md)
+[Open the interactive viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/). Each selectable object is a labeled component from the T2 scan used in the acquired-data walkthrough. The bilateral P90 volume cutoff retained 36 of 343 eligible components. The whole-mask locator includes all 425 connected components after the white-matter intersection, including 82 singletons. [Acquired scan and measurement definitions](../README.md)
 
 [![Three annotated components have equal voxel counts but different extents and widths. Below each shape, its boundary is shown on a section of the acquired T2.](../gallery/p90-shapes.png)](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/?component=198)
 
@@ -24,4 +24,4 @@ python3 run_example.py
 
 Open **`run/example/viewer.html`** directly in your browser. The launcher regenerates the white-matter masks and component measurements, then embeds the 3D data, T2 sections and controls in the HTML file so the viewer works offline. The same interface is also hosted on GitHub Pages. [Reproduce the acquired scan](../README.md#reproduce-the-figures-and-measurements) · [Open hosted viewer](https://fardinsamadikh.github.io/pvs-morphometry/walkthrough/acquired/viewer/)
 
-Chai and colleagues released the acquired T2 and manually refined PVS annotations under CC0. The 3D meshes, T2 sections and overlay coordinates were generated from their release and this repository’s white-matter mask. [Source data and credit](https://doi.org/10.18112/openneuro.ds005595.v1.0.0) · [Asset generator](build_data.py)
+The viewer generator builds the 3D meshes from the masked PVS components and locates each component on the native T2 sections. [Asset generator](build_data.py)

@@ -15,7 +15,6 @@ INK = "#192731"
 MUTED = "#476270"
 CYAN = "#53dad6"
 GOLD = "#ffbf4e"
-CREDIT = "Chai et al. · HCP-Aging T2 and white-matter PVS annotation · OpenNeuro ds005595 v1.0.0 (CC0)"
 
 
 def layout(title, subtitle, cols, size):
@@ -23,7 +22,6 @@ def layout(title, subtitle, cols, size):
     fig.subplots_adjust(left=0.055, right=0.975, bottom=0.19, top=0.77, wspace=0.18)
     fig.text(0.055, 0.934, title, fontsize=18, fontweight="bold", color=INK)
     fig.text(0.055, 0.864, subtitle, fontsize=10.5, color=MUTED)
-    fig.text(0.055, 0.043, CREDIT, fontsize=8, color=MUTED)
     return fig, axes
 
 

@@ -25,7 +25,6 @@ DARK = np.array([17, 30, 40])
 SHELL = np.array([73, 99, 113])
 CYAN = np.array([94, 204, 204])
 GOLD = np.array([255, 190, 91])
-CREDIT = "Acquired MRI and annotations: Chai et al. · HCP-Aging · OpenNeuro ds005595 v1.0.0 · CC0"
 FACES = [
     ((-1, 0, 0), [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)]),
     ((1, 0, 0), [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]),
@@ -151,7 +150,7 @@ def poster(shell, pvs, center, destination):
     fig.text(
         0.04,
         0.847,
-        "Acquired 0.8 mm T2 scan   /   manually refined PVS annotations   /   sub-001",
+        "Acquired 0.8 mm T2 scan   /   PVS annotation   /   sub-001",
         size=11,
         color="#3e5862",
     )
@@ -203,7 +202,6 @@ def poster(shell, pvs, center, destination):
         color="#3e5862",
         size=9.5,
     )
-    fig.text(0.04, 0.024, CREDIT, color="#526973", size=8)
     fig.savefig(destination / "white-matter-pvs-3d.png", dpi=145)
     plt.close(fig)
 
@@ -350,7 +348,6 @@ def triptych(scan, labels, summary, affine, spacing, output):
         color="#3e5862",
         size=9.5,
     )
-    fig.text(0.04, 0.029, CREDIT, color="#526973", size=8)
     fig.savefig(output / "p90-shapes.png", dpi=145)
     plt.close(fig)
 

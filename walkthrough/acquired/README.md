@@ -1,6 +1,6 @@
-# PVS morphometry on an acquired HCP-Aging T2 scan
+# PVS morphometry on an acquired T2 scan
 
-This example uses the acquired T2-weighted MRI and matching, manually refined white-matter perivascular space (PVS) annotation for **sub-001** in OpenNeuro **ds005595 v1.0.0**. It uses the first indexed scan from the 200-participant release. Chai and colleagues created the upstream labels using automated initialization followed by human refinement. This walkthrough supplies the white-matter denominator and measures the labeled structures with the repository’s morphometry code. [Versioned dataset](https://doi.org/10.18112/openneuro.ds005595.v1.0.0) · [Chai et al., dataset methods, preprint](https://doi.org/10.1101/2025.03.19.25324269)
+The launcher reads `sub-001_T2w.nii.gz` and `sub-001_desc-mask_PVS.nii.gz` from snapshot 1.0.0 of OpenNeuro ds005595. It estimates the white-matter mask from the T2 image and measures the labeled perivascular spaces (PVS) within that mask. [Versioned inputs](https://doi.org/10.18112/openneuro.ds005595.v1.0.0)
 
 ## Explore the 3D anatomy
 
@@ -40,7 +40,7 @@ Component 11, the largest in bilateral WM, occupies **104 voxels (53.25 mm³)**.
 
 Of the 4,705 annotated voxels, **4,571 (97.15%)** lie in the estimated WM mask and 134 fall outside. Masking can split connected structures. The 421 original components become 425 after intersection with WM, including 82 singletons. Bilateral P90 corresponds to **29 voxels (14.848 mm³)**. Ties yield 36 retained components out of 343 eligible. No eligible component crossed the WM hemisphere masks on this scan. One of the 36 bilateral retained components had an empty Lee skeleton, so 35 contribute to the bilateral mean skeleton width. All 36 contribute to the mean maximum width.
 
-The bilateral WM denominator is **947,946 voxels (485.35 mL)**. All accepted annotation occupies **0.4822%** of this volume. The retained components occupy **0.1697%**. SynthSeg’s predicted general white-matter QC score was **0.8471**. The QC model estimates anatomical segmentation quality and the PVS labels reflect the dataset authors’ manual refinement. No independent manual WM reference was available for this scan. [SynthSeg QC output](synthseg-qc.csv)
+The bilateral WM denominator is **947,946 voxels (485.35 mL)**. All accepted annotation occupies **0.4822%** of this volume. The retained components occupy **0.1697%**. SynthSeg’s predicted general white-matter QC score was **0.8471**. The QC model estimates anatomical segmentation quality. No independent manual WM reference was available for this scan. [SynthSeg QC output](synthseg-qc.csv)
 
 At this resolution a one-voxel-thick object has a minimum center-to-background-center diameter of approximately **1.60 mm**. Measured widths depend on resolution, interpolation of the anatomical WM boundary, voxel connectivity and the upstream annotation. Touching spaces can share a component. These values describe segmented structures in one scan. Individual-vessel caliber and population trends would require additional evidence. [Grid checks, input hashes and counts](qc.json)
 
@@ -54,4 +54,4 @@ python3 run_example.py
 
 The launcher downloads the paired T2 and PVS annotation, checks their hashes and physical grids, downloads the pinned CPU segmentation program and model weights, and runs SynthSeg-robust with automated QC. It extracts labels 2 and 41 and resamples them onto the original T2/PVS grid using nearest-neighbor interpolation. The resulting `run/example/wm-hemispheres.nii.gz` supplies every subsequent measurement and display. The launcher then renders the PNGs, GIF and standalone `run/example/viewer.html`. The cache allows a repeat run with previously verified inputs and anatomical labels. [Launcher and custom-scan instructions](../../README.md#run-the-acquired-mri-example) · [Pinned SynthSeg implementation](https://github.com/freesurfer/freesurfer/blob/621781f8fcc9e2d4a3cd07efbebc67358d2576e3/mri_synthseg/mri_synthseg)
 
-Chai et al. released the T2 and PVS annotation under CC0. HCP-Aging acquisition was supported by NIH U01AG052564. The figures, derived WM map and morphometry tables were generated from that public release. The regional analysis used NiBabel 5.5.0, NumPy 2.5.5, SciPy 1.18.1, scikit-image 0.26.0 and Matplotlib 3.11.2. [Release metadata, authors and license](https://raw.githubusercontent.com/OpenNeuroDatasets/ds005595/1.0.0/dataset_description.json) · [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/)
+The regional analysis used NiBabel 5.5.0, NumPy 2.5.5, SciPy 1.18.1, scikit-image 0.26.0 and Matplotlib 3.11.2.

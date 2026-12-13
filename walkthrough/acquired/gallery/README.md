@@ -1,6 +1,6 @@
 # A 3-D gallery of white-matter PVS
 
-These views use the **same acquired T2-weighted MRI and published, manually refined PVS annotation** as the regional measurements. The scan is sub-001 from Chai and colleagues’ HCP-Aging release. The white-matter mask was estimated separately on the T2. [Original data](https://doi.org/10.18112/openneuro.ds005595.v1.0.0) · [Input masks and measurements](../README.md)
+These views use the same T2-weighted MRI and PVS annotation as the regional measurements for `sub-001`. The white-matter mask was estimated separately on the T2. [Input masks and measurements](../README.md)
 
 ![Two oblique views of white matter from the acquired scan. Amber marks components retained by bilateral P90, with smaller segmented components in turquoise. White-matter surface, orientation indicators and 20 mm bars locate the labels.](white-matter-pvs-3d.png)
 
@@ -31,5 +31,3 @@ python3 run_example.py
 ```
 
 The launcher acquires the paired T2 and PVS files, regenerates the white-matter masks, measures the components and sends those results to the renderer. Both PNGs and the rotating GIF appear under `run/example/gallery/`. The renderer checks the measured IDs and the digital widths of the selected components. [Full workflow](../README.md#reproduce-the-figures-and-measurements) · [Rendering code](render.py)
-
-Chai et al. released the T2 and the white-matter PVS annotation under CC0. HCP-Aging acquisition was supported by NIH U01AG052564. The displays combine those inputs with the subject-specific cerebral white-matter map and this repository’s morphometry results. [Dataset credit and licensing](https://raw.githubusercontent.com/OpenNeuroDatasets/ds005595/1.0.0/dataset_description.json) · [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/)
