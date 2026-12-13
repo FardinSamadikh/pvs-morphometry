@@ -1,0 +1,11 @@
+name,component_id,voxels,volume_mm3,retained,skeleton_voxels,mean_diameter_mm,maximum_diameter_mm
+Rod 1,1,3,0.375,False,,,
+Rod 2,2,6,0.75,False,,,
+Rod 3,3,9,1.125,False,,,
+Rod 4,4,12,1.5,False,,,
+Rod 5,5,15,1.875,False,,,
+Rod 6,6,18,2.25,False,,,
+Rod 7,7,21,2.625,False,,,
+Rod 8,8,24,3.0,False,,,
+"Long, thin rod",9,45,5.625,True,45,1.0,1.0
+"Short, thick rod",10,45,5.625,True,5,1.6,2.0

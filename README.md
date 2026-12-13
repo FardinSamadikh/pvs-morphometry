@@ -4,6 +4,21 @@ Given an existing perivascular space (PVS) segmentation, this Python module meas
 
 In my 7T MRI research, I use perivascular space morphology to study its relationship with vascular pulsatility. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/pvs-morphometry/)
 
+## Synthetic result
+
+Two rods in this ten-component phantom tie at the regional volume P90 of **5.625 mm³**. Each occupies 45 voxels on a 0.5 mm isotropic grid. The long rod (45 × 1 × 1 voxels) has a maximum diameter of **1.0 mm**. The shorter rod (5 × 3 × 3 voxels) reaches **2.0 mm**. Their mean diameters along the skeleton are 1.0 and 1.6 mm, respectively.
+
+![Component volumes for ten synthetic rods and side projections of the two selected rods. Both reach the 5.625 mm³ cutoff, with maximum diameters of 1.0 and 2.0 mm.](results/synthetic_volume_and_diameter.png)
+
+The CSV lists all ten volumes. Diameter and skeleton fields are empty for the eight rods below the cutoff. [Component measurements (CSV)](results/synthetic_component_metrics.csv)
+
+To regenerate the figure and CSV, run these commands in the repository's Python environment.
+
+```sh
+python -m pip install -r requirements-example.txt
+python plot_example.py
+```
+
 ## Run the example
 
 From this directory, create a Python environment and run:
